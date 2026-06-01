@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nice-blackwell-49d0925b4d-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-00f534-coll-6a73abfd15554bd5a12ff048ebbe97ec/ # e.g. /infallible-naveen-... nice-blackwell-49d0925b4d/
+  scaleTargetRef:
+    name: nice-blackwell-49d0925b4d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nice-blackwell-49d0925b4d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
